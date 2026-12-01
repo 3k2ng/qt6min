@@ -1,7 +1,7 @@
 [
   {
     "label": "cmake_build_debug",
-    "command": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON && ln -sf build/compile_commands.json . && cmake --build build",
+    "command": "cmake -S . -B build/Debug -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON && ln -sf build/Debug/compile_commands.json . && cmake --build build/Debug",
     "cwd": "$ZED_WORKTREE_ROOT",
   }
 ]

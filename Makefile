@@ -1,22 +1,23 @@
 PREFIX ?= $(HOME)/.local
 BUILD_TYPE ?= Debug
+BUILD_DIR = build/$(BUILD_TYPE)
 
-all: build/CMakeCache.txt
-	cmake --build build
+install uninstall: BUILD_TYPE = Release
 
-build/CMakeCache.txt:
-	cmake -S . -B build -DCMAKE_BUILD_TYPE=$(BUILD_TYPE)
+all:
+	@test -f $(BUILD_DIR)/CMakeCache.txt || cmake -S . -B $(BUILD_DIR) -DCMAKE_BUILD_TYPE=$(BUILD_TYPE)
+	cmake --build $(BUILD_DIR)
 
 run: all
-	./build/qt6min
+	./$(BUILD_DIR)/qt6min
 
 install: all
-	cmake --install build --prefix $(PREFIX)
+	cmake --install $(BUILD_DIR) --prefix $(PREFIX)
 
 uninstall:
-	@test -f build/install_manifest.txt || { echo "nothing installed from this build"; exit 1; }
-	xargs rm -f < build/install_manifest.txt
-	rm -f build/install_manifest.txt
+	@test -f $(BUILD_DIR)/install_manifest.txt || { echo "nothing installed from $(BUILD_DIR)"; exit 1; }
+	xargs rm -f < $(BUILD_DIR)/install_manifest.txt
+	rm -f $(BUILD_DIR)/install_manifest.txt
 
 clean:
 	rm -rf build
