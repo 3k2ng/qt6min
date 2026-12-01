@@ -1,1 +1,1 @@
-a block of cpp
+minimal qt6
